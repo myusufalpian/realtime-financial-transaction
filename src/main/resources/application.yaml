@@ -1,0 +1,94 @@
+server:
+  port: ${server-port}
+
+spring:
+  profiles:
+    active: ${spring-profiles-active}
+  main:
+    allow-circular-references: false
+    allow-bean-definition-overriding: true
+  application:
+    name: realtime-financial-transaction
+  datasource:
+    username: ${db-username}
+    password: ${db-password}
+    url: ${db-url}
+    hikari:
+      idle-timeout: ${db-idle-timeout}
+      maximum-pool-size: ${db-maximum-pool-size}
+      max-lifetime: ${db-max-lifetime}
+      minimum-idle: ${db-minimum-idle}
+      connection-timeout: ${db-connection-timeout}
+  jpa:
+    show-sql: ${jpa-show-sql}
+    generate-ddl: ${jpa-generate-ddl}
+    properties:
+      hibernate:
+        format_sql: ${jpa-format-sql}
+        default_schema: ${jpa-default-schema}
+  security:
+    filterChain:
+      filters:
+        enabled: ${security-filterChain-enabled}
+      cors:
+        allowed-origins: ${security-cors-allowed-origins}
+        allowed-methods: ${security-cors-allowed-methods}
+        allowed-headers: ${security-cors-allowed-headers}
+  flyway:
+    enabled: ${flyway-enabled}
+    locations: ${flyway-locations}
+    default-schema: ${flyway-default-schema}
+  kafka:
+    bootstrap-servers: ${kafka-bootstrap-servers}
+    topic:
+      name: ${kafka-topic-name}
+    consumer:
+      group-id: ${kafka-consumer-group-id}
+      key-deserializer: ${kafka-consumer-key-deserializer}
+      value-deserializer: ${kafka-consumer-value-deserializer}
+      auto-offset-reset: ${kafka-consumer-auto-offset-reset}
+      auto-commit-interval: ${kafka-consumer-auto-commit-interval}
+      enable-auto-commit: ${kafka-consumer-enable-auto-commit}
+    producer:
+      key-serializer: ${kafka-producer-key-serializer}
+      value-serializer: ${kafka-producer-value-serializer}
+  mail:
+    host: ${mail-host}
+    port: ${mail-port}
+    username: ${mail-username}
+    password: ${mail-password}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          ssl:
+            enable: true
+  batch:
+    job:
+      enabled: ${batch-job-enabled}
+      name: ${batch-job-name}
+
+jwt:
+  secret: ${jwt-secret}
+  expired-time: ${jwt-expired-time}
+
+logging:
+  level:
+    org:
+      hibernate:
+        SQL: DEBUG
+        type:
+          descriptor:
+            sql:
+              BasicBinder: TRACE
+        orm:
+          jdbc:
+            bind: TRACE
+        org.springframework.security: DEBUG
+        org.flywaydb.core: DEBUG
+
+rft:
+  whitelist:
+    urls: ${rft-whitelist-urls}
